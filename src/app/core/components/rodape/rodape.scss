@@ -1,0 +1,73 @@
+.rodape {
+  background: var(--tinta);
+  color: #c7d2e5;
+  padding: 56px 0 24px;
+  font-size: 0.92rem;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--branco);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+
+  img {
+    border-radius: 8px;
+  }
+}
+
+.sobre p {
+  max-width: 320px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3 {
+    color: var(--branco);
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  a {
+    color: #c7d2e5;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--branco);
+      text-decoration: underline;
+    }
+  }
+}
+
+.direitos {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  color: #8fa0bf;
+}
+
+@media (max-width: 960px) {
+  .colunas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .colunas {
+    grid-template-columns: 1fr;
+  }
+}

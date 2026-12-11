@@ -1,0 +1,157 @@
+// Página do Súmula Plus: só a ilustração do topo e os cartões de problema.
+// Topo, grades, passos, dúvidas e contato vêm de src/styles/paginas.scss.
+
+// Ilustração
+// Cartões brancos: não herdam o texto claro do fundo escuro
+.hero-visual {
+  color: var(--texto);
+  position: relative;
+  padding: 24px 24px 72px 0;
+}
+
+.painel {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  border: 0;
+  overflow: hidden;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 11px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  th {
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .esq {
+    text-align: left;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  // Faixa dos classificados
+  tr.classificado td:first-child {
+    box-shadow: inset 3px 0 0 var(--azul-medio);
+  }
+}
+
+.painel-topo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--tinta-2);
+  color: var(--branco);
+
+  .ponto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--grafite-claro);
+  }
+
+  .painel-titulo {
+    margin-left: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+.flutuante {
+  position: absolute;
+  padding: 12px 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  border: 0;
+  font-size: 0.85rem;
+}
+
+.jogo {
+  left: -32px;
+  bottom: 0;
+
+  .rotulo {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--texto-suave);
+    margin-bottom: 4px;
+  }
+
+  .placar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    strong {
+      font-size: 1.1rem;
+      color: var(--tinta);
+    }
+  }
+}
+
+.suspensao {
+  right: -8px;
+  top: -4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .material-icons {
+    color: #92400e;
+    background: #fef3c7;
+    border-radius: 8px;
+    padding: 6px;
+    font-size: 20px;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  div span {
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+}
+
+// Problemas: tom de alerta neutro, sem cor de destaque
+.problema .icone {
+  background: #eceff1;
+  color: var(--grafite-claro);
+}
+
+@media (max-width: 960px) {
+  .hero-visual {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .jogo {
+    left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-visual {
+    padding-right: 0;
+  }
+
+  .suspensao {
+    right: 0;
+    top: -16px;
+  }
+}

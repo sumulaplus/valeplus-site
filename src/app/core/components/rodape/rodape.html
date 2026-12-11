@@ -1,0 +1,45 @@
+<footer class="rodape">
+  <div class="container colunas">
+    <div class="sobre">
+      <a class="marca" routerLink="/">
+        <img src="valeplus.svg" alt="" width="32" height="32" />
+        <span>Vale<strong>Plus</strong> Tecnologia</span>
+      </a>
+      <p>Sistemas para o esporte, a comunidade e o município.</p>
+    </div>
+
+    <nav aria-label="Produtos">
+      <h3>Produtos</h3>
+      <a routerLink="/sumula-plus">Súmula Plus</a>
+      <a routerLink="/turma-plus">Turma Plus</a>
+      <a routerLink="/" [queryParams]="{ produto: 'Controle de Cheias' }" fragment="contato"
+        >Controle de Cheias</a
+      >
+      <a routerLink="/" [queryParams]="{ produto: 'Portal Turismo' }" fragment="contato"
+        >Portal Turismo</a
+      >
+    </nav>
+
+    <nav aria-label="Já sou cliente">
+      <h3>Já sou cliente</h3>
+      <a [href]="sumulaUrl">Entrar no Súmula Plus</a>
+      <a [href]="turmaUrl">Entrar no Turma Plus</a>
+    </nav>
+
+    <nav aria-label="Contato">
+      <h3>Contato</h3>
+      <a routerLink="/" fragment="contato">Formulário de contato</a>
+      @if (linkWhatsapp) {
+        <a [href]="linkWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      }
+      @if (linkEmail) {
+        <a [href]="linkEmail">{{ email }}</a>
+      }
+      <a routerLink="/privacidade">Política de privacidade</a>
+    </nav>
+  </div>
+
+  <div class="container direitos">
+    © {{ ano }} Vale Plus Tecnologia. Todos os direitos reservados.
+  </div>
+</footer>

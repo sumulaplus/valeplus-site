@@ -1,0 +1,40 @@
+<header class="cabecalho">
+  <div class="container barra">
+    <a
+      class="marca"
+      routerLink="/"
+      (click)="fecharMenu()"
+      aria-label="Vale Plus Tecnologia, página inicial"
+    >
+      <img src="valeplus.svg" alt="" width="36" height="36" />
+      <span>Vale<strong>Plus</strong> <small>Tecnologia</small></span>
+    </a>
+
+    <button
+      type="button"
+      class="botao-menu"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAberto()"
+      aria-controls="menu-principal"
+      aria-label="Menu"
+    >
+      <span class="material-icons" aria-hidden="true">{{ menuAberto() ? 'close' : 'menu' }}</span>
+    </button>
+
+    <nav id="menu-principal" class="menu" [class.aberto]="menuAberto()">
+      @for (link of links; track link.fragmento) {
+        <a
+          routerLink="/"
+          [fragment]="link.fragmento"
+          (click)="fecharMenu()"
+          [class.ativo]="secaoAtual() === link.fragmento"
+          [attr.aria-current]="secaoAtual() === link.fragmento ? 'location' : null"
+          >{{ link.texto }}</a
+        >
+      }
+      <a class="btn-primary" [routerLink]="paginaAtual()" fragment="contato" (click)="fecharMenu()">
+        Fale conosco
+      </a>
+    </nav>
+  </div>
+</header>

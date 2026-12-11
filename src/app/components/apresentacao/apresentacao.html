@@ -1,0 +1,41 @@
+<section class="secao">
+  <div class="container conteudo">
+    <a class="voltar" routerLink="/sumula-plus">
+      <span class="material-icons" aria-hidden="true">arrow_back</span>
+      Conhecer o Súmula Plus
+    </a>
+
+    <h1>Conheça o Súmula Plus em 2 minutos</h1>
+    <p class="subtitulo">
+      O ciclo completo de uma competição: das inscrições à classificação, com a súmula no celular do
+      mesário e o resultado ao vivo para o público.
+    </p>
+
+    <app-video-apresentacao
+      video="/videos/sumulaplus-apresentacao.mp4"
+      capa="/videos/sumulaplus-apresentacao-capa.jpg"
+      pagina="/apresentacao"
+    />
+
+    <ul class="destaques">
+      @for (item of destaques; track item.texto) {
+        <li>
+          <span class="material-icons" aria-hidden="true">{{ item.icone }}</span>
+          {{ item.texto }}
+        </li>
+      }
+    </ul>
+
+    <div class="acoes">
+      <a class="btn-primary" routerLink="/sumula-plus" fragment="contato">
+        Quero uma demonstração
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+      </a>
+      @if (whatsapp) {
+        <a class="btn-secondary" [href]="whatsapp" target="_blank" rel="noopener">
+          Falar no WhatsApp
+        </a>
+      }
+    </div>
+  </div>
+</section>

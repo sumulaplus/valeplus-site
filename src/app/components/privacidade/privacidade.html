@@ -1,0 +1,63 @@
+<section class="secao">
+  <article class="container texto">
+    <a class="voltar" routerLink="/">
+      <span class="material-icons" aria-hidden="true">arrow_back</span>
+      Voltar para o início
+    </a>
+
+    <h1>Política de privacidade</h1>
+    <p class="atualizado">Última atualização: dezembro de 2026</p>
+
+    <p>
+      Esta política explica como a Vale Plus Tecnologia trata os dados pessoais enviados pelo
+      formulário de contato deste site (www.valeplustecnologia.com), conforme a Lei Geral de
+      Proteção de Dados (Lei nº 13.709/2018).
+    </p>
+
+    <h2>Quais dados coletamos</h2>
+    <p>
+      Pelo formulário de contato: nome, e-mail, telefone, organização, cidade, UF, o produto de
+      interesse e a mensagem que você escrever. Só o nome e o e-mail são obrigatórios. Também
+      registramos o endereço IP do envio, para proteger o formulário contra abuso.
+    </p>
+
+    <h2>Para que usamos</h2>
+    <p>
+      Apenas para responder ao seu pedido de contato: apresentar os nossos sistemas, tirar dúvidas e
+      enviar uma proposta. Não vendemos nem compartilhamos esses dados com terceiros para fins de
+      propaganda.
+    </p>
+
+    <h2>Base legal</h2>
+    <p>
+      O seu consentimento, dado ao marcar a caixa de concordância antes de enviar o formulário, e
+      procedimentos preliminares relacionados a um possível contrato, a seu pedido.
+    </p>
+
+    <h2>Por quanto tempo guardamos</h2>
+    <p>
+      Pelo tempo necessário para o atendimento e a negociação. Você pode pedir a exclusão a qualquer
+      momento.
+    </p>
+
+    <h2>Seus direitos</h2>
+    <p>
+      Você pode pedir acesso, correção ou exclusão dos seus dados, ou retirar o consentimento.
+      @if (email) {
+        Para isso, escreva para <a [href]="'mailto:' + email">{{ email }}</a
+        >.
+      } @else {
+        Para isso, use o <a routerLink="/" fragment="contato">formulário de contato</a>.
+      }
+    </p>
+
+    <h2>Segurança</h2>
+    <p>
+      Os dados ficam armazenados em servidor com acesso restrito à equipe da Vale Plus Tecnologia e
+      trafegam sempre por conexão criptografada (HTTPS).
+    </p>
+
+    <h2>Cookies</h2>
+    <p>Este site não usa cookies de rastreamento nem de publicidade.</p>
+  </article>
+</section>

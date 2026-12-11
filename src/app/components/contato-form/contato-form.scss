@@ -1,0 +1,126 @@
+.formulario {
+  padding: 28px;
+  box-shadow: 0 16px 40px rgba(38, 50, 56, 0.08);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  min-width: 0;
+
+  label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tinta);
+  }
+
+  small {
+    color: var(--erro);
+    font-size: 0.8rem;
+  }
+}
+
+input:not([type='checkbox']),
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: var(--branco);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+
+  &:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+  }
+
+  &.erro {
+    border-color: var(--erro);
+  }
+}
+
+textarea {
+  resize: vertical;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  &.cidade {
+    grid-template-columns: 1fr 96px;
+  }
+}
+
+.escondido {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.aceite {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  margin: 4px 0 20px;
+  cursor: pointer;
+
+  input {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--azul);
+    flex-shrink: 0;
+  }
+
+  &.erro span {
+    color: var(--erro);
+  }
+}
+
+.mensagem-erro {
+  color: var(--erro);
+  font-size: 0.9rem;
+}
+
+.enviar {
+  width: 100%;
+}
+
+.sucesso {
+  text-align: center;
+  padding: 24px 8px;
+
+  .material-icons {
+    font-size: 48px;
+    color: var(--sucesso);
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: var(--texto-suave);
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .formulario {
+    padding: 20px;
+  }
+
+  .linha {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

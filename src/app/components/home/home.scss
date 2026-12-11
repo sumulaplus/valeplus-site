@@ -1,0 +1,183 @@
+// Página inicial da Vale Plus. Topo, grades, vídeos escuros e contato vêm de
+// src/styles/paginas.scss; aqui só o mosaico do topo, os cartões de produto e as legendas.
+
+// Logo claro sobre cartão branco
+img.claro {
+  padding: 4px;
+  background: var(--fundo-suave);
+  border: 1px solid var(--borda);
+}
+
+// Mosaico do topo: os quatro produtos em cartões brancos
+.mosaico {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  color: var(--texto);
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 20px;
+    border: 0;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+
+    // Leve deslocamento em xadrez
+    &:nth-child(even) {
+      transform: translateY(28px);
+    }
+  }
+
+  img,
+  .icone {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+
+  strong {
+    color: var(--tinta);
+    font-size: 1.05rem;
+  }
+
+  span:not(.icone) {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+  }
+}
+
+// Cartões de produto
+.produto {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: 0 14px 30px rgba(38, 50, 56, 0.08);
+  }
+
+  > p {
+    color: var(--texto-suave);
+    margin: 18px 0 16px;
+  }
+}
+
+.produto-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  img,
+  .icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  .publico {
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+  }
+}
+
+.recursos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+  }
+
+  .material-icons {
+    font-size: 18px;
+    color: var(--azul);
+  }
+}
+
+.produto-acoes {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// Vídeos com legenda
+.videos {
+  gap: 32px;
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 16px;
+
+    h3 {
+      margin: 0;
+    }
+
+    span {
+      font-size: 0.92rem;
+      color: #b0bec5;
+    }
+
+    a {
+      margin-top: 6px;
+      color: var(--azul-claro);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .mosaico {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .grade.duas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  // No celular os produtos vêm logo abaixo: o mosaico só empurraria a página
+  .mosaico {
+    display: none;
+  }
+
+  .recursos {
+    grid-template-columns: 1fr;
+  }
+
+  .produto-acoes a {
+    width: 100%;
+  }
+}

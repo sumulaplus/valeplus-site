@@ -1,0 +1,129 @@
+<div class="cartao formulario">
+  @if (enviado()) {
+    <div class="sucesso" role="status">
+      <span class="material-icons" aria-hidden="true">check_circle</span>
+      <h3>Mensagem enviada!</h3>
+      <p>Obrigado pelo interesse. Vamos responder em breve pelo e-mail ou telefone informado.</p>
+      <button type="button" class="btn-secondary" (click)="novaMensagem()">
+        Enviar outra mensagem
+      </button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <div class="campo">
+        <label for="nome">Nome *</label>
+        <input
+          id="nome"
+          formControlName="nome"
+          autocomplete="name"
+          [class.erro]="invalido('nome')"
+        />
+        @if (invalido('nome')) {
+          <small>Informe seu nome.</small>
+        }
+      </div>
+
+      <div class="linha">
+        <div class="campo">
+          <label for="email">E-mail *</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            [class.erro]="invalido('email')"
+          />
+          @if (invalido('email')) {
+            <small>Informe um e-mail válido.</small>
+          }
+        </div>
+        <div class="campo">
+          <label for="telefone">Telefone / WhatsApp</label>
+          <input
+            id="telefone"
+            type="tel"
+            formControlName="telefone"
+            autocomplete="tel-national"
+            placeholder="(00) 00000-0000"
+            (input)="formatarTelefone()"
+            [class.erro]="invalido('telefone')"
+          />
+          @if (invalido('telefone')) {
+            <small>Informe o DDD e o número.</small>
+          }
+        </div>
+      </div>
+
+      @if (!produto()) {
+        <div class="campo">
+          <label for="produto">Produto de interesse</label>
+          <select id="produto" formControlName="produto">
+            <option value="">Escolha (opcional)</option>
+            @for (p of produtos; track p) {
+              <option [value]="p">{{ p }}</option>
+            }
+            <option value="Outro assunto">Outro assunto</option>
+          </select>
+        </div>
+      }
+
+      <div class="campo">
+        <label for="organizacao">Organização</label>
+        <input
+          id="organizacao"
+          formControlName="organizacao"
+          autocomplete="organization"
+          placeholder="Prefeitura, liga, time, empresa..."
+        />
+      </div>
+
+      <div class="linha cidade">
+        <div class="campo">
+          <label for="cidade">Cidade</label>
+          <input id="cidade" formControlName="cidade" autocomplete="address-level2" />
+        </div>
+        <div class="campo">
+          <label for="uf">UF</label>
+          <select id="uf" formControlName="uf">
+            <option value=""></option>
+            @for (uf of ufs; track uf) {
+              <option [value]="uf">{{ uf }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="mensagem">Mensagem</label>
+        <textarea
+          id="mensagem"
+          formControlName="mensagem"
+          rows="4"
+          [placeholder]="dicaMensagem()"
+        ></textarea>
+      </div>
+
+      <!-- Honeypot: invisível para pessoas -->
+      <div class="escondido" aria-hidden="true">
+        <label for="site">Site</label>
+        <input id="site" formControlName="site" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <label class="aceite" [class.erro]="invalido('aceite')">
+        <input type="checkbox" formControlName="aceite" />
+        <span>
+          Concordo com o uso dos meus dados para receber o contato, conforme a
+          <a routerLink="/privacidade" target="_blank">política de privacidade</a>.
+        </span>
+      </label>
+
+      @if (erro()) {
+        <p class="mensagem-erro" role="alert">{{ erro() }}</p>
+      }
+
+      <button type="submit" class="btn-primary enviar" [disabled]="enviando()">
+        {{ enviando() ? 'Enviando...' : 'Enviar mensagem' }}
+      </button>
+    </form>
+  }
+</div>

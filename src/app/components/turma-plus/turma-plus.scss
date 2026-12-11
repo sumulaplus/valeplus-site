@@ -1,0 +1,177 @@
+// Página do Turma Plus: ilustração do topo e planos.
+// Topo, grades, vídeo, dúvidas e contato vêm de src/styles/paginas.scss.
+
+// Ilustração: cartões brancos, não herdam o texto claro do fundo escuro
+.hero-visual {
+  color: var(--texto);
+  position: relative;
+  padding: 24px 24px 64px 0;
+}
+
+.painel {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  border: 0;
+  overflow: hidden;
+}
+
+.painel-topo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--tinta-2);
+  color: var(--branco);
+
+  .ponto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--grafite-claro);
+  }
+
+  .painel-titulo {
+    margin-left: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 0.92rem;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+// Verde para pago, âmbar para pendência
+.situacao {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: var(--sucesso);
+
+  &.pendente {
+    background: #fef3c7;
+    color: #92400e;
+  }
+}
+
+.flutuante {
+  position: absolute;
+  padding: 12px 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  border: 0;
+}
+
+.saldo {
+  left: -32px;
+  bottom: 0;
+
+  .rotulo {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--texto-suave);
+  }
+
+  strong {
+    font-size: 1.25rem;
+    color: var(--tinta);
+  }
+}
+
+// Planos
+.planos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.plano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 28px 28px;
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  .preco {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--tinta);
+    margin: 10px 0 4px;
+
+    small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--texto-suave);
+    }
+  }
+
+  .nota {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+
+  a {
+    width: 100%;
+  }
+}
+
+.destaque-plano {
+  border-color: var(--azul);
+  box-shadow: 0 14px 30px rgba(38, 50, 56, 0.08);
+}
+
+.faixa {
+  position: absolute;
+  top: -13px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--azul);
+  color: var(--branco);
+}
+
+@media (max-width: 960px) {
+  .hero-visual {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .saldo {
+    left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-visual {
+    padding-right: 0;
+  }
+
+  .planos {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,209 @@
+<!-- Topo -->
+<section class="hero">
+  <div class="container hero-grade">
+    <div class="hero-texto">
+      <span class="selo">Súmula Plus · Gestão de campeonatos</span>
+      <h1>Seu campeonato organizado, <span class="destaque">da inscrição ao resultado.</span></h1>
+      <p class="subtitulo">
+        Inscrições online, tabela, súmula, classificação e suspensões em um só sistema. E o público
+        acompanha tudo pelo celular, na hora.
+      </p>
+      <div class="acoes">
+        <a class="btn-claro" routerLink="/sumula-plus" fragment="contato">
+          Quero conhecer
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a class="btn-contorno" routerLink="/apresentacao">
+          <span class="material-icons" aria-hidden="true">play_circle</span>
+          Ver o vídeo (2 min)
+        </a>
+      </div>
+      <ul class="etiquetas" aria-label="Modalidades">
+        @for (modalidade of modalidades; track modalidade) {
+          <li>{{ modalidade }}</li>
+        }
+      </ul>
+    </div>
+
+    <!-- Ilustração com dados fictícios -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="cartao painel">
+        <div class="painel-topo">
+          <span class="ponto"></span><span class="ponto"></span><span class="ponto"></span>
+          <span class="painel-titulo">Classificação · Grupo A</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="esq">Equipe</th>
+              <th>P</th>
+              <th>J</th>
+              <th>SG</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (linha of classificacao; track linha.equipe; let i = $index) {
+              <tr [class.classificado]="i < 2">
+                <td>{{ i + 1 }}</td>
+                <td class="esq">{{ linha.equipe }}</td>
+                <td>
+                  <strong>{{ linha.pontos }}</strong>
+                </td>
+                <td>{{ linha.jogos }}</td>
+                <td>{{ linha.saldo }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cartao flutuante jogo">
+        <span class="rotulo">Encerrado · 6ª rodada</span>
+        <div class="placar">
+          <span>Unidos do Bairro</span>
+          <strong>2 × 1</strong>
+          <span>Atlético Serra</span>
+        </div>
+      </div>
+
+      <div class="cartao flutuante suspensao">
+        <span class="material-icons">style</span>
+        <div>
+          <strong>3º amarelo</strong>
+          <span>Suspenso para a próxima rodada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problema -->
+<section class="secao suave">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Chega de improviso</span>
+      <h2>Organizar campeonato não precisa dar tanto trabalho</h2>
+      <p>Se alguma destas situações é conhecida, o Súmula Plus foi feito para você.</p>
+    </div>
+    <div class="grade tres">
+      @for (item of problemas; track item.titulo) {
+        <article class="cartao item problema">
+          <span class="icone material-icons" aria-hidden="true">{{ item.icone }}</span>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Funcionalidades -->
+<section class="secao" id="funcionalidades">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Funcionalidades</span>
+      <h2>Tudo o que o seu campeonato precisa</h2>
+      <p>Do primeiro inscrito à final, cada etapa num lugar só.</p>
+    </div>
+    <div class="grade tres">
+      @for (item of funcionalidades; track item.titulo) {
+        <article class="cartao item">
+          <span class="icone material-icons" aria-hidden="true">{{ item.icone }}</span>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona -->
+<section class="secao escura" id="como-funciona">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Como funciona</span>
+      <h2>Quatro passos, nenhuma planilha</h2>
+    </div>
+    <ol class="passos">
+      @for (passo of passos; track passo.titulo; let i = $index) {
+        <li>
+          <span class="numero">{{ i + 1 }}</span>
+          <h3>{{ passo.titulo }}</h3>
+          <p>{{ passo.texto }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- Para quem -->
+<section class="secao" id="para-quem">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Para quem é</span>
+      <h2>Feito para quem organiza esporte</h2>
+    </div>
+    <div class="grade quatro">
+      @for (item of publicos; track item.titulo) {
+        <article class="cartao item centro">
+          <span class="icone material-icons" aria-hidden="true">{{ item.icone }}</span>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Dúvidas -->
+<section class="secao suave" id="duvidas">
+  <div class="container estreito">
+    <div class="secao-titulo">
+      <span class="selo">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="duvidas">
+      @for (duvida of duvidas; track duvida.pergunta) {
+        <details class="cartao">
+          <summary>
+            {{ duvida.pergunta }}
+            <span class="material-icons" aria-hidden="true">expand_more</span>
+          </summary>
+          <p>{{ duvida.resposta }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="secao" id="contato">
+  <div class="container contato-grade">
+    <div class="contato-texto">
+      <span class="selo">Fale conosco</span>
+      <h2>Vamos organizar o seu próximo campeonato?</h2>
+      <p>
+        Conte um pouco sobre as suas competições. Respondemos com uma demonstração do sistema e uma
+        proposta para a sua organização.
+      </p>
+      @if (linkWhatsapp || linkEmail) {
+        <div class="canais">
+          @if (linkWhatsapp) {
+            <a class="btn-primary" [href]="linkWhatsapp" target="_blank" rel="noopener">
+              <span class="material-icons" aria-hidden="true">chat</span>
+              Chamar no WhatsApp
+            </a>
+          }
+          @if (linkEmail) {
+            <a class="btn-secondary" [href]="linkEmail">
+              <span class="material-icons" aria-hidden="true">mail</span>
+              {{ email }}
+            </a>
+          }
+        </div>
+      }
+    </div>
+    <app-contato-form produto="Súmula Plus" />
+  </div>
+</section>

@@ -1,0 +1,200 @@
+<!-- Topo -->
+<section class="hero">
+  <div class="container hero-grade">
+    <div class="hero-texto">
+      <span class="selo">Vale Plus Tecnologia</span>
+      <h1>Sistemas para o esporte, <span class="destaque">a comunidade e o município.</span></h1>
+      <p class="subtitulo">
+        Criamos e mantemos sistemas na nuvem para prefeituras, ligas, times e organizadores: do
+        campeonato municipal ao alerta de cheia.
+      </p>
+      <div class="acoes">
+        <a class="btn-claro" routerLink="/" fragment="produtos">
+          Conheça os produtos
+          <span class="material-icons" aria-hidden="true">arrow_downward</span>
+        </a>
+        <a class="btn-contorno" routerLink="/" fragment="videos">
+          <span class="material-icons" aria-hidden="true">play_circle</span>
+          Ver os vídeos
+        </a>
+      </div>
+    </div>
+
+    <!-- Os quatro produtos em miniatura -->
+    <ul class="mosaico" aria-hidden="true">
+      @for (produto of produtos; track produto.nome) {
+        <li class="cartao">
+          @if (produto.logo) {
+            <img
+              [src]="produto.logo"
+              alt=""
+              width="44"
+              height="44"
+              [class.claro]="produto.logoClaro"
+            />
+          } @else {
+            <span class="icone material-icons">{{ produto.icone }}</span>
+          }
+          <strong>{{ produto.nome }}</strong>
+          <span>{{ produto.publico }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Produtos -->
+<section class="secao" id="produtos">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Produtos</span>
+      <h2>Um sistema para cada necessidade</h2>
+      <p>Todos feitos por nós, com o mesmo cuidado e o mesmo suporte.</p>
+    </div>
+    <div class="grade duas">
+      @for (produto of produtos; track produto.nome) {
+        <article class="cartao produto">
+          <div class="produto-topo">
+            @if (produto.logo) {
+              <img
+                [src]="produto.logo"
+                alt=""
+                width="52"
+                height="52"
+                [class.claro]="produto.logoClaro"
+              />
+            } @else {
+              <span class="icone material-icons" aria-hidden="true">{{ produto.icone }}</span>
+            }
+            <div>
+              <h3>{{ produto.nome }}</h3>
+              <span class="publico">{{ produto.publico }}</span>
+            </div>
+          </div>
+          <p>{{ produto.texto }}</p>
+          <ul class="recursos">
+            @for (recurso of produto.recursos; track recurso) {
+              <li>
+                <span class="material-icons" aria-hidden="true">check</span>
+                {{ recurso }}
+              </li>
+            }
+          </ul>
+          <div class="produto-acoes">
+            @if (produto.pagina) {
+              <a class="btn-primary" [routerLink]="produto.pagina">
+                Conhecer o {{ produto.nome }}
+                <span class="material-icons" aria-hidden="true">arrow_forward</span>
+              </a>
+            } @else {
+              <a
+                class="btn-primary"
+                routerLink="/"
+                [queryParams]="{ produto: produto.nome }"
+                fragment="contato"
+              >
+                Quero saber mais
+                <span class="material-icons" aria-hidden="true">arrow_forward</span>
+              </a>
+            }
+            @if (produto.externo) {
+              <a class="btn-secondary" [href]="produto.externo.url">{{ produto.externo.texto }}</a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Vídeos -->
+<section class="secao escura" id="videos">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Vídeos</span>
+      <h2>Veja os sistemas funcionando</h2>
+      <p>Apresentações curtas, com as telas de verdade.</p>
+    </div>
+    <div class="grade duas videos">
+      <figure>
+        <app-video-apresentacao
+          video="/videos/sumulaplus-apresentacao.mp4"
+          capa="/videos/sumulaplus-apresentacao-capa.jpg"
+          pagina="/apresentacao"
+        />
+        <figcaption>
+          <h3>Súmula Plus</h3>
+          <span>Da inscrição ao resultado ao vivo · 2 min 30 s</span>
+          <a routerLink="/sumula-plus">Conhecer o Súmula Plus</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <app-video-apresentacao
+          video="/videos/turmaplus-apresentacao.mp4"
+          capa="/videos/turmaplus-apresentacao-capa.jpg"
+          pagina="/turma-plus"
+        />
+        <figcaption>
+          <h3>Turma Plus</h3>
+          <span>Mensalidades, caixa e jogos da turma · 1 min 50 s</span>
+          <a routerLink="/turma-plus">Conhecer o Turma Plus</a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="secao suave" id="sobre">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Sobre nós</span>
+      <h2>Tecnologia feita no Alto Vale</h2>
+      <p>
+        A Vale Plus Tecnologia é uma empresa de Santa Catarina que desenvolve sistemas web para quem
+        organiza o esporte, a comunidade e o município. Conhecemos de perto a rotina de quem usa e
+        criamos cada produto para resolver um problema real.
+      </p>
+    </div>
+    <div class="grade quatro">
+      @for (item of diferenciais; track item.titulo) {
+        <article class="cartao item centro">
+          <span class="icone material-icons" aria-hidden="true">{{ item.icone }}</span>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="secao" id="contato">
+  <div class="container contato-grade">
+    <div class="contato-texto">
+      <span class="selo">Fale conosco</span>
+      <h2>Vamos conversar?</h2>
+      <p>
+        Conte o que você precisa. Respondemos com uma demonstração do sistema e uma proposta para a
+        sua organização.
+      </p>
+      @if (linkWhatsapp || linkEmail) {
+        <div class="canais">
+          @if (linkWhatsapp) {
+            <a class="btn-primary" [href]="linkWhatsapp" target="_blank" rel="noopener">
+              <span class="material-icons" aria-hidden="true">chat</span>
+              Chamar no WhatsApp
+            </a>
+          }
+          @if (linkEmail) {
+            <a class="btn-secondary" [href]="linkEmail">
+              <span class="material-icons" aria-hidden="true">mail</span>
+              {{ email }}
+            </a>
+          }
+        </div>
+      }
+    </div>
+    <app-contato-form />
+  </div>
+</section>

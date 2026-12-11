@@ -1,0 +1,182 @@
+<!-- Topo -->
+<section class="hero">
+  <div class="container hero-grade">
+    <div class="hero-texto">
+      <span class="selo">Turma Plus · Gestão da sua turma</span>
+      <h1>A turma organizada, <span class="destaque">o caixa sempre em dia.</span></h1>
+      <p class="subtitulo">
+        Mensalidades, caixa e jogos do seu time ou do seu horário de quadra num painel só. E uma
+        página do clube para todo mundo acompanhar placar e artilharia.
+      </p>
+      <div class="acoes">
+        <a class="btn-claro" [href]="linkCompra">
+          Assinar por R$ {{ mensal }}/mês
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a class="btn-contorno" routerLink="/turma-plus" fragment="video">
+          <span class="material-icons" aria-hidden="true">play_circle</span>
+          Ver o vídeo (2 min)
+        </a>
+      </div>
+      <ul class="etiquetas" aria-label="Recursos">
+        @for (recurso of recursos; track recurso) {
+          <li>{{ recurso }}</li>
+        }
+      </ul>
+    </div>
+
+    <!-- Ilustração com dados fictícios -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="cartao painel">
+        <div class="painel-topo">
+          <span class="ponto"></span><span class="ponto"></span><span class="ponto"></span>
+          <span class="painel-titulo">Mensalidades · Dezembro</span>
+        </div>
+        <ul class="lista">
+          @for (m of mensalidades; track m.nome) {
+            <li>
+              <span>{{ m.nome }}</span>
+              <span class="situacao" [class.pendente]="!m.pago">{{
+                m.pago ? 'Pago' : 'Pendente'
+              }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="cartao flutuante saldo">
+        <span class="rotulo">Saldo do caixa</span>
+        <strong>R$ 1.284,50</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Funcionalidades -->
+<section class="secao" id="funcionalidades">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Funcionalidades</span>
+      <h2>Chega de caderninho e planilha</h2>
+      <p>Tudo o que o organizador da turma faz hoje no braço, num lugar só.</p>
+    </div>
+    <div class="grade tres">
+      @for (item of funcionalidades; track item.titulo) {
+        <article class="cartao item">
+          <span class="icone material-icons" aria-hidden="true">{{ item.icone }}</span>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Vídeo -->
+<section class="secao escura" id="video">
+  <div class="container estreito">
+    <div class="secao-titulo">
+      <span class="selo">Vídeo</span>
+      <h2>Conheça o Turma Plus em 2 minutos</h2>
+    </div>
+    <app-video-apresentacao
+      video="/videos/turmaplus-apresentacao.mp4"
+      capa="/videos/turmaplus-apresentacao-capa.jpg"
+      pagina="/turma-plus"
+    />
+  </div>
+</section>
+
+<!-- Para quem -->
+<section class="secao" id="para-quem">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Para quem é</span>
+      <h2>Para toda turma que joga junto</h2>
+    </div>
+    <div class="grade tres">
+      @for (item of publicos; track item.titulo) {
+        <article class="cartao item centro">
+          <span class="icone material-icons" aria-hidden="true">{{ item.icone }}</span>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.texto }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Planos -->
+<section class="secao suave" id="planos">
+  <div class="container">
+    <div class="secao-titulo">
+      <span class="selo">Planos</span>
+      <h2>Menos que uma rodada de refrigerante</h2>
+      <p>Pague por Pix ou cartão e receba o acesso no seu e-mail em poucos minutos.</p>
+    </div>
+    <div class="planos">
+      <article class="cartao plano">
+        <h3>Mensal</h3>
+        <p class="preco">R$ {{ mensal }}<small>/mês</small></p>
+        <p class="nota">Pague um mês de cada vez.</p>
+        <a class="btn-secondary" [href]="linkCompra">Assinar o mensal</a>
+      </article>
+      <article class="cartao plano destaque-plano">
+        <span class="faixa">Economize R$ {{ economia }}</span>
+        <h3>Anual</h3>
+        <p class="preco">R$ {{ anual }}<small>/ano</small></p>
+        <p class="nota">Um pagamento para a temporada inteira.</p>
+        <a class="btn-primary" [href]="linkCompra">Assinar o anual</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Dúvidas -->
+<section class="secao" id="duvidas">
+  <div class="container estreito">
+    <div class="secao-titulo">
+      <span class="selo">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="duvidas">
+      @for (duvida of duvidas; track duvida.pergunta) {
+        <details class="cartao">
+          <summary>
+            {{ duvida.pergunta }}
+            <span class="material-icons" aria-hidden="true">expand_more</span>
+          </summary>
+          <p>{{ duvida.resposta }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="secao suave" id="contato">
+  <div class="container contato-grade">
+    <div class="contato-texto">
+      <span class="selo">Fale conosco</span>
+      <h2>Ficou alguma dúvida?</h2>
+      <p>Mande uma mensagem que a gente responde. Se preferir, chame no WhatsApp.</p>
+      @if (linkWhatsapp || linkEmail) {
+        <div class="canais">
+          @if (linkWhatsapp) {
+            <a class="btn-primary" [href]="linkWhatsapp" target="_blank" rel="noopener">
+              <span class="material-icons" aria-hidden="true">chat</span>
+              Chamar no WhatsApp
+            </a>
+          }
+          @if (linkEmail) {
+            <a class="btn-secondary" [href]="linkEmail">
+              <span class="material-icons" aria-hidden="true">mail</span>
+              {{ email }}
+            </a>
+          }
+        </div>
+      }
+    </div>
+    <app-contato-form produto="Turma Plus" />
+  </div>
+</section>
